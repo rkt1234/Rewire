@@ -1,13 +1,14 @@
 """TablesDB schema: the single source of truth for tables, columns and indexes.
 
+Table IDs are fixed here (not in .env): the setup script creates each table with this
+exact ID, so it's the same in every environment. Repositories use e.g. `USERS.id`.
+
 `scripts/setup_appwrite.py` creates anything listed here that's missing, and the startup
 check makes sure every table exists. To add a table or column, add it here and rerun the script.
 """
 
 from dataclasses import dataclass, field
 from typing import Literal
-
-from app.core.config import settings
 
 ColumnType = Literal["varchar", "boolean", "datetime"]
 
@@ -37,7 +38,7 @@ class Table:
 
 
 USERS = Table(
-    id=settings.APPWRITE_USERS_TABLE_ID,
+    id="users",
     name="Users",
     columns=(
         Column("email", "varchar", required=True, size=320),

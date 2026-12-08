@@ -25,7 +25,7 @@ request → middleware → routes.py (api_router) → controller routers → rep
 The Appwrite SDK is synchronous, so repository methods wrap each call in `run_in_threadpool` to keep the event loop free.
 
 ### Adding a feature (e.g. riddles)
-1. Add a `Table(...)` to `app/utils/schema.py` (and to `TABLES`), then run `python scripts/setup_appwrite.py`
+1. Add a `Table(id="riddles", ...)` to `app/utils/schema.py` (and to `TABLES`), then run `python scripts/setup_appwrite.py`. The ID lives in code, not in `.env`. In the repo, use `table_id=RIDDLES.id`.
 2. `app/models/riddle.py`: a model built from Appwrite rows
 3. `app/repositories/riddle_repository.py`: `class RiddleRepo` with `@staticmethod async def get_riddle_by_id(db, riddle_id)` and so on
 4. `app/schemas/riddle_schema.py`
@@ -71,7 +71,7 @@ API docs: http://127.0.0.1:8000/docs (turned off in production).
 | PATCH | `/profile` | Bearer | profile | `{email?, display_name?}`, send only what changes |
 | DELETE | `/profile` | Bearer | profile | Deletes your account |
 
-Both controllers use `UserRepo` (`app/repositories/user_repo.py`), which has the CRUD methods for the users table (set with `APPWRITE_USERS_TABLE_ID`).
+Both controllers use `UserRepo` (`app/repositories/user_repo.py`), which has the CRUD methods for the `users` table.
 
 **Auth:**
 - `AuthMiddleware` checks the `Bearer` JWT on every request.

@@ -24,7 +24,6 @@ class Settings(BaseSettings):
     APPWRITE_ENDPOINT: str
     APPWRITE_PROJECT_ID: str
     APPWRITE_DATABASE_ID: str
-    APPWRITE_USERS_TABLE_ID: str = "users"
     APPWRITE_API_KEY: str = Field(min_length=1)
 
     # Fail startup if Appwrite / the database can't be reached within this many seconds.

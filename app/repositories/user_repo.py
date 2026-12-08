@@ -8,6 +8,7 @@ from starlette.concurrency import run_in_threadpool
 
 from app.core.config import settings
 from app.models.user import User
+from app.utils.schema import USERS
 
 
 class UserRepo:
@@ -16,7 +17,7 @@ class UserRepo:
         row = await run_in_threadpool(
             db.create_row,
             database_id=settings.APPWRITE_DATABASE_ID,
-            table_id=settings.APPWRITE_USERS_TABLE_ID,
+            table_id=USERS.id,
             row_id=ID.unique(),
             data=user_data,
         )
@@ -28,7 +29,7 @@ class UserRepo:
             row = await run_in_threadpool(
                 db.get_row,
                 database_id=settings.APPWRITE_DATABASE_ID,
-                table_id=settings.APPWRITE_USERS_TABLE_ID,
+                table_id=USERS.id,
                 row_id=user_id,
             )
             return User.from_row(row)
@@ -42,7 +43,7 @@ class UserRepo:
         result = await run_in_threadpool(
             db.list_rows,
             database_id=settings.APPWRITE_DATABASE_ID,
-            table_id=settings.APPWRITE_USERS_TABLE_ID,
+            table_id=USERS.id,
             queries=[Query.equal("email", email), Query.limit(1)],
         )
         if not result.rows:
@@ -55,7 +56,7 @@ class UserRepo:
             row = await run_in_threadpool(
                 db.update_row,
                 database_id=settings.APPWRITE_DATABASE_ID,
-                table_id=settings.APPWRITE_USERS_TABLE_ID,
+                table_id=USERS.id,
                 row_id=user_id,
                 data=data,
             )
@@ -71,7 +72,7 @@ class UserRepo:
             await run_in_threadpool(
                 db.delete_row,
                 database_id=settings.APPWRITE_DATABASE_ID,
-                table_id=settings.APPWRITE_USERS_TABLE_ID,
+                table_id=USERS.id,
                 row_id=user_id,
             )
             return True

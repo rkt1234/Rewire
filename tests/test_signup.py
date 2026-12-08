@@ -2,6 +2,7 @@ from appwrite.exception import AppwriteException
 
 from app.core.config import settings
 from app.repositories.user_repo import UserRepo
+from app.utils.schema import USERS
 from tests.conftest import USER
 
 URL = "/api/v1/auth/signin"
@@ -20,7 +21,7 @@ async def test_new_email_creates_account(client, fake_db):
     assert body["user"]["display_name"] == "Solver"
     assert "password" not in res.text
 
-    (row,) = fake_db.rows[settings.APPWRITE_USERS_TABLE_ID].values()
+    (row,) = fake_db.rows[USERS.id].values()
     assert row["hashed_password"] != USER["password"]  # stored hashed
 
 
@@ -32,7 +33,7 @@ async def test_existing_email_signs_in(client, fake_db):
     assert body["message"] == "Signed in successfully"
     assert body["is_new_user"] is False
     assert body["user"]["id"] == first.json()["user"]["id"]
-    assert len(fake_db.rows[settings.APPWRITE_USERS_TABLE_ID]) == 1  # no duplicate created
+    assert len(fake_db.rows[USERS.id]) == 1  # no duplicate created
 
 
 async def test_token_works_on_profile(client):
@@ -48,12 +49,12 @@ async def test_existing_email_wrong_password(client, fake_db):
     res = await client.post(URL, json={"email": USER["email"], "password": "wrong-password"})
     assert res.status_code == 401
     assert res.json()["error"]["message"] == "Invalid email or password"
-    assert len(fake_db.rows[settings.APPWRITE_USERS_TABLE_ID]) == 1
+    assert len(fake_db.rows[USERS.id]) == 1
 
 
 async def test_disabled_account(client, fake_db):
     await client.post(URL, json=USER)
-    for row in fake_db.rows[settings.APPWRITE_USERS_TABLE_ID].values():
+    for row in fake_db.rows[USERS.id].values():
         row["is_active"] = False
     res = await client.post(URL, json=USER)
     assert res.status_code == 401
