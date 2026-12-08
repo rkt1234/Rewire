@@ -56,6 +56,11 @@ def create_app() -> FastAPI:
 
     register_error_handlers(app)
     app.include_router(api_router)
+
+    @app.get("/health", tags=["health"], summary="Liveness check (used by Render / Docker)")
+    async def health():
+        return {"status": "ok"}
+
     return app
 
 
@@ -69,5 +74,6 @@ if __name__ == "__main__":
         port=settings.PORT,
         reload=settings.RELOAD,
         proxy_headers=True,
+        forwarded_allow_ips="*",  # trust X-Forwarded-* from Render's proxy (real client IP, https)
         log_level=settings.LOG_LEVEL.lower(),
     )
