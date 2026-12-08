@@ -1,0 +1,7 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic-settings>=2.6
+email-validator>=2.2
+pyjwt>=2.10
+pwdlib[argon2]>=0.2
+appwrite>=29.0
