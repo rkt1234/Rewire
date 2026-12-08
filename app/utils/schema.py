@@ -44,6 +44,7 @@ USERS = Table(
         Column("hashed_password", "varchar", required=True, size=255),
         Column("display_name", "varchar", size=50),
         Column("is_active", "boolean", default=True),
+        Column("email_verified", "boolean", default=False),
     ),
     indexes=(Index("uq_users_email", ("email",), unique=True),),
 )

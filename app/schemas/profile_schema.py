@@ -10,6 +10,7 @@ class ProfileResponse(BaseModel):
     email: EmailStr
     display_name: str | None
     is_active: bool
+    email_verified: bool
     created_at: datetime
     updated_at: datetime
 

@@ -12,6 +12,7 @@ class User:
     hashed_password: str
     display_name: str | None
     is_active: bool
+    email_verified: bool
     created_at: datetime
     updated_at: datetime
 
@@ -24,6 +25,7 @@ class User:
             hashed_password=data["hashed_password"],
             display_name=data.get("display_name"),
             is_active=data.get("is_active", True),
+            email_verified=data.get("email_verified", False),
             created_at=parse_iso(row.createdat),
             updated_at=parse_iso(row.updatedat),
         )

@@ -57,6 +57,7 @@ async def signin(data: SignInRequest, response: Response, db: TablesDB = Depends
                 "hashed_password": security.hash_password(data.password),
                 "display_name": data.display_name,
                 "is_active": True,
+                "email_verified": False,
             },
         )
     except AppwriteException as e:
